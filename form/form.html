@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Form</title>
+    <link rel="stylesheet" href="form.css">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     -->
+
+</head>
+<body>
+    <form>
+    <h1>Job Application: Senior Web Developer </h1>
+    <p>Thank you for your interest in joining our team. Fill out the appliction below.</p><hr>
+    <h1>Personal information</h1>
+    <form action="/sumbit_form.js" method="post">
+    <label for="name">Name:</label>
+    <input type="text" name="name" autocomplete="off" id="name" ><br>
+
+    <label for="email">Email:</label>
+    <input type="email" name="email" autocomplete="off" id="email"><br>
+
+    <label for="phone">Phone:</label>
+    <input type="tel" name="phone" autocomplete="off" id="phone"><br>
+
+    <label for="url">Linkedin Profile URL:</label>
+    <input type="text" name="url" autocomplete="off" id="url"><br><hr>
+
+    <h1>Professional Experience</h1>
+
+    <label for="photo">Upload Your Resume(PDF or DOCX):</label>
+    <input type="file" name="file" autocomplete="off" id="photo"><br>
+
+    
+    <label>Cover Letter:</label>
+    <textarea name="Address" id="Address" rows="10" cols="30"></textarea><br>
+
+    <label for="experience">Year Of Professional Experience:</label>
+    <input type="number" name="experience" id="experience"><br>
+
+    <label for="date">Earliest Possible Start Date:</label>
+    <input type="date" name="date" id="date"><br><hr>
+    
+    <h1>Skills And Availability</h1>
+    <p>Primary Skillset (choosen one):</p>
+    <input type="radio" name="skillset" id="skillset" value="Frontend Developer">
+    <label for="skillset">Frontend Developer</label><br>
+
+
+    
+    <input type="radio" name="skillset" id="skillset" value="Backend Developer">
+    <label for="skillset">Backend Development</label><br>
+
+    
+    <input type="radio" name="skillset" id="skillset" value="Full-Stack Developer">
+    <label for="skillset">Full-Stack Development</label><br><br>
+
+    <p>Additional Skills (Select all that apply):</p>
+    <input type="checkbox" name="interest" id="React" value="React">
+    <label for="React">React</label><br>
+                
+    <input type="checkbox" name="interest" id="Node.js" value="Node.js">
+    <label for="Node.js">Node.js</label><br>
+
+        
+    <input type="checkbox" name="interest" id="Database Management" value="Database Management">
+    <label for="Database Management">Database Management</label><br>
+
+        
+    <input type="checkbox" name="interest" id="Cloud/DevOps" value="Cloud/DevOps">
+    <label for="Cloud/DevOps">Cloud/DevOps</label><br><br>
+
+    <label for="Work Type">Preferred Work Type:</label>
+    <select name="Work Type" id="Work Type">
+        <option value="Full-Time">Full-Time</option>
+        <option value="Half-Time">Half-Time</option>
+        <option value="Part-Time">Part-Time</option>
+        <option value="Over-Time">Over-Time</option>
+    </select><br><br><hr>
+
+    <h1>Final Confirmation</h1>
+    <input type="checkbox" name="Confirmation" id="Confirmation" value="Confirmation">
+    <label for="Confirmation">I am legally authorized to work in this country.</label><br><br>
+
+    <label for="about us">How did you hear about us?:</label>
+    <input type="text" name="about us" id="about us"><br><br>
+
+    <button type="submit">Submit Application</button>
+    <button type="reset">Clear Form</button>
+   
+
+    
+    
+
+
+
+    
+
+</form>
+</body>
+</html>

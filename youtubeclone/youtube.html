@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff0000;
+            --dark-color: #212121;
+            --light-dark: #3d3d3d;
+            --light-gray: #f9f9f9;
+            --gray: #606060;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-color);
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--white);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-icon {
+            margin-right: 16px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-right: 4px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            flex: 0.6;
+            max-width: 640px;
+            margin: 0 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 16px;
+            border: 1px solid #d3d3d3;
+            border-radius: 20px 0 0 20px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-btn {
+            height: 40px;
+            width: 64px;
+            border: 1px solid #d3d3d3;
+            border-left: none;
+            border-radius: 0 20px 20px 0;
+            background-color: #f8f8f8;
+            cursor: pointer;
+        }
+
+        .search-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .search-btn i {
+            color: var(--gray);
+        }
+
+        .voice-search {
+            margin-left: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        .header-icon:hover {
+            background-color: #f0f0f0;
+        }
+
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #065fd4;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            bottom: 0;
+            width: 240px;
+            background-color: var(--white);
+            overflow-y: auto;
+            padding: 12px 0;
+            z-index: 99;
+        }
+
+        .sidebar-section {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 24px;
+            cursor: pointer;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f2f2f2;
+        }
+
+        .sidebar-item.active {
+            background-color: #e5e5e5;
+        }
+
+        .sidebar-item i {
+            margin-right: 24px;
+            font-size: 20px;
+        }
+
+        .sidebar-item.active i {
+            color: var(--primary-color);
+        }
+
+        .sidebar-title {
+            padding: 8px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+            text-transform: uppercase;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            margin-left: 240px;
+            margin-top: 56px;
+            padding: 20px;
+        }
+
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            gap: 8px;
+        }
+
+        .category {
+            padding: 8px 12px;
+            background-color: #f2f2f2;
+            border-radius: 16px;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            background-color: #e5e5e5;
+        }
+
+        .category.active {
+            background-color: var(--dark-color);
+            color: var(--white);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .thumbnail {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background-color: #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .video-info {
+            display: flex;
+            margin-top: 12px;
+        }
+
+        .channel-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #e5e5e5;
+            margin-right: 12px;
+            overflow: hidden;
+        }
+
+        .channel-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-details {
+            flex: 1;
+        }
+
+        .video-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .channel-name {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+
+        .video-stats {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 72px;
+            }
+            .sidebar-item span {
+                display: none;
+            }
+            .sidebar-title {
+                display: none;
+            }
+            .sidebar-item {
+                justify-content: center;
+                padding: 16px 0;
+            }
+            .sidebar-item i {
+                margin-right: 0;
+            }
+            .main-content {
+                margin-left: 72px;
+            }
+            .search-container {
+                flex: 0.8;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .search-container {
+                display: none;
+            }
+            .voice-search {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="menu-icon">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">
+                <i class="fab fa-youtube logo-icon"></i>
+                <span class="logo-text">YouTube</span>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search">
+            <button class="search-btn">
+                <i class="fas fa-search"></i>
+            </button>
+            <div class="voice-search">
+                <i class="fas fa-microphone"></i>
+            </div>
+        </div>
+
+        <div class="header-icons">
+            <div class="header-icon">
+                <i class="fas fa-video"></i>
+            </div>
+            <div class="header-icon">
+                <i class="fas fa-th"></i>
+            </div>
+            <div class="header-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-icon">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-compass"></i>
+                <span>Explore</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-bookmark"></i>
+                <span>Subscriptions</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-item">
+                <i class="fas fa-play-circle"></i>
+                <span>Library</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-clock"></i>
+                <span>Watch Later</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-thumbs-up"></i>
+                <span>Liked Videos</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Subscriptions</div>
+            <div class="sidebar-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Channel 1</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Channel 2</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Channel 3</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Channel 4</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">More from YouTube</div>
+            <div class="sidebar-item">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube Premium</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-film"></i>
+                <span>Movies & Shows</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-gamepad"></i>
+                <span>Gaming</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-broadcast-tower"></i>
+                <span>Live</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="categories">
+            <div class="category active">All</div>
+            <div class="category">Music</div>
+            <div class="category">Gaming</div>
+            <div class="category">Live</div>
+            <div class="category">Programming</div>
+            <div class="category">Comedy</div>
+            <div class="category">Podcasts</div>
+            <div class="category">Recently uploaded</div>
+            <div class="category">Watched</div>
+            <div class="category">New to you</div>
+        </div>
+
+        <div class="videos-grid">
+            <!-- Video Card 1 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">10:30</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKZWeMCsx4Q9e_Hm6nhOOUQ3fv96QGUXiMr1-pPP=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">How to build a YouTube clone with HTML, CSS & JavaScript</h3>
+                        <p class="channel-name">Web Dev Simplified</p>
+                        <p class="video-stats">1.2M views • 3 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Card 2 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/PkZNo7MFNFg/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">8:45</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKaqca-aX8J3t0zG9wE1Wsl5ABZl7ZMSX1JkqoWv=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">Learn JavaScript in 1 Hour</h3>
+                        <p class="channel-name">Programming with Mosh</p>
+                        <p class="video-stats">3.7M views • 1 year ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Card 3 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/1Rs2ND1ryYc/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">15:22</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKYcYswt_UhD7D0j6ddiQz6Gb8QqSJgwQ9D7i0rS=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">CSS Grid Layout Crash Course</h3>
+                        <p class="channel-name">Traversy Media</p>
+                        <p class="video-stats">850K views • 2 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Card 4 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/HXV3zeQKqGY/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">4:20:39</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKZWeMCsx4Q9e_Hm6nhOOUQ3fv96QGUXiMr1-pPP=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">SQL Tutorial - Full Database Course for Beginners</h3>
+                        <p class="channel-name">freeCodeCamp.org</p>
+                        <p class="video-stats">5.1M views • 4 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Card 5 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/7ghhRHRP6t4/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">12:18</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKZWeMCsx4Q9e_Hm6nhOOUQ3fv96QGUXiMr1-pPP=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">Build a Calculator with JavaScript</h3>
+                        <p class="channel-name">Web Dev Simplified</p>
+                        <p class="video-stats">320K views • 8 months ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Card 6 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/3PHXvlpOkf4/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">21:35</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKaqca-aX8J3t0zG9wE1Wsl5ABZl7ZMSX1JkqoWv=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">React JS Crash Course 2021</h3>
+                        <p class="channel-name">Traversy Media</p>
+                        <p class="video-stats">1.8M views • 2 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Card 7 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/1Rs2ND1ryYc/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">15:22</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKYcYswt_UhD7D0j6ddiQz6Gb8QqSJgwQ9D7i0rS=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">CSS Grid Layout Crash Course</h3>
+                        <p class="channel-name">Traversy Media</p>
+                        <p class="video-stats">850K views • 2 years ago</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Card 8 -->
+            <div class="video-card">
+                <div class="thumbnail">
+                    <img src="https://i.ytimg.com/vi/HXV3zeQKqGY/hqdefault.jpg" alt="Video Thumbnail">
+                    <span class="duration">4:20:39</span>
+                </div>
+                <div class="video-info">
+                    <div class="channel-icon">
+                        <img src="https://yt3.googleusercontent.com/ytc/APkrFKZWeMCsx4Q9e_Hm6nhOOUQ3fv96QGUXiMr1-pPP=s176-c-k-c0x00ffffff-no-rj" alt="Channel Icon">
+                    </div>
+                    <div class="video-details">
+                        <h3 class="video-title">SQL Tutorial - Full Database Course for Beginners</h3>
+                        <p class="channel-name">freeCodeCamp.org</p>
+                        <p class="video-stats">5.1M views • 4 years ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle sidebar on menu icon click
+        document.querySelector('.menu-icon').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('collapsed');
+        });
+
+        // Set active category
+        const categories = document.querySelectorAll('.category');
+        categories.forEach(category => {
+            category.addEventListener('click', function() {
+                categories.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Set active sidebar item
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        sidebarItems.forEach(item => {
+            item.addEventListener('click', function() {
+                sidebarItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Search functionality
+        const searchBtn = document.querySelector('.search-btn');
+        const searchInput = document.querySelector('.search-input');
+        
+        searchBtn.addEventListener('click', function() {
+            if (searchInput.value.trim() !== '') {
+                alert(`Searching for: ${searchInput.value}`);
+                // In a real app, you would redirect to search results
+            }
+        });
+
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && searchInput.value.trim() !== '') {
+                alert(`Searching for: ${searchInput.value}`);
+                // In a real app, you would redirect to search results
+            }
+        });
+
+        // Voice search
+        document.querySelector('.voice-search').addEventListener('click', function() {
+            alert('Voice search activated. Speak now...');
+            // In a real app, you would implement voice recognition
+        });
+    </script>
+</body>
+</html>
